@@ -22,7 +22,7 @@ pub struct MintEvent {
 #[instruction(collateral: u64)]
 pub struct MintOptions<'info> {
     /// Option account
-    pub market: Account<'info, OptionMarket>,
+    pub market: Box<Account<'info, OptionMarket>>,
 
     /// PDA which has authority over all assets in the market
     #[account(
@@ -72,7 +72,7 @@ pub struct MintOptions<'info> {
     /// The token account to receive the long option notes
     pub long_note_account: Account<'info, TokenAccount>,
 
-    /// The token account with the tokens to be deposited
+    /// The token account with the collateral to be deposited
     pub deposit_source: Account<'info, TokenAccount>,
 
     /// Signer

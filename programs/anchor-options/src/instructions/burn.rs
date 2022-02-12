@@ -12,6 +12,7 @@ use crate::state::*;
 pub struct BurnEvent {
     market: Pubkey,
     depositor: Pubkey,
+    withdraw_account: Pubkey,
     short_note_account: Pubkey,
     long_note_account: Pubkey,
     collateral: u64,
@@ -88,7 +89,7 @@ impl<'info> BurnOptions<'info> {
             self.token_program.to_account_info(),
             Transfer {
                 from: self.vault.to_account_info(),
-                to: self.depositor.to_account_info(),
+                to: self.withdraw_account.to_account_info(),
                 authority: self.market_authority.to_account_info(),
             },
         )
@@ -167,6 +168,7 @@ pub fn handler(ctx: Context<BurnOptions>, options: u64) -> ProgramResult {
         options,
         market: ctx.accounts.market.key(),
         depositor: ctx.accounts.depositor.key(),
+        withdraw_account: ctx.accounts.withdraw_account.key(),
         short_note_account: ctx.accounts.short_note_account.key(),
         long_note_account: ctx.accounts.long_note_account.key(),
     });
